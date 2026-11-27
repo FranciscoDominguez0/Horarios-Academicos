@@ -47,113 +47,113 @@ export const ESTILOS_MATERIAS: Record<
 > = {
   // 1° Año
   "Algoritmos y Programación I": {
-    bg: "bg-[#ece8fd]",
-    border: "border-[#ded5f8]",
-    text: "text-purple-950",
-    badge: "bg-white/90 text-purple-900",
-    dot: "bg-purple-500",
+    bg: "bg-[#ece8fd] dark:bg-purple-950/70",
+    border: "border-[#ded5f8] dark:border-purple-500/40",
+    text: "text-purple-950 dark:text-purple-100",
+    badge: "bg-white/90 dark:bg-purple-900/60 text-purple-900 dark:text-purple-200 border-purple-200/60 dark:border-purple-700/50",
+    dot: "bg-purple-500 dark:bg-purple-400",
   },
   "Cálculo Diferencial e Integral": {
-    bg: "bg-[#ddf7e5]",
-    border: "border-[#c2ecd0]",
-    text: "text-emerald-950",
-    badge: "bg-white/90 text-emerald-900",
-    dot: "bg-emerald-500",
+    bg: "bg-[#ddf7e5] dark:bg-emerald-950/70",
+    border: "border-[#c2ecd0] dark:border-emerald-500/40",
+    text: "text-emerald-950 dark:text-emerald-100",
+    badge: "bg-white/90 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200 border-emerald-200/60 dark:border-emerald-700/50",
+    dot: "bg-emerald-500 dark:bg-emerald-400",
   },
   "Álgebra Lineal y Geometría": {
-    bg: "bg-[#e0f4fc]",
-    border: "border-[#c6e7f7]",
-    text: "text-sky-950",
-    badge: "bg-white/90 text-sky-900",
-    dot: "bg-sky-500",
+    bg: "bg-[#e0f4fc] dark:bg-sky-950/70",
+    border: "border-[#c6e7f7] dark:border-sky-500/40",
+    text: "text-sky-950 dark:text-sky-100",
+    badge: "bg-white/90 dark:bg-sky-900/60 text-sky-900 dark:text-sky-200 border-sky-200/60 dark:border-sky-700/50",
+    dot: "bg-sky-500 dark:bg-sky-400",
   },
   "Introducción a la Informática": {
-    bg: "bg-[#fde7df]",
-    border: "border-[#f6d0c0]",
-    text: "text-orange-950",
-    badge: "bg-white/90 text-orange-900",
-    dot: "bg-orange-500",
+    bg: "bg-[#fde7df] dark:bg-orange-950/70",
+    border: "border-[#f6d0c0] dark:border-orange-500/40",
+    text: "text-orange-950 dark:text-orange-100",
+    badge: "bg-white/90 dark:bg-orange-900/60 text-orange-900 dark:text-orange-200 border-orange-200/60 dark:border-orange-700/50",
+    dot: "bg-orange-500 dark:bg-orange-400",
   },
   "Física Mecánica y Laboratorio": {
-    bg: "bg-[#fef3d6]",
-    border: "border-[#f7e3ad]",
-    text: "text-amber-950",
-    badge: "bg-white/90 text-amber-900",
-    dot: "bg-amber-500",
+    bg: "bg-[#fef3d6] dark:bg-amber-950/70",
+    border: "border-[#f7e3ad] dark:border-amber-500/40",
+    text: "text-amber-950 dark:text-amber-100",
+    badge: "bg-white/90 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 border-amber-200/60 dark:border-amber-700/50",
+    dot: "bg-amber-500 dark:bg-amber-400",
   },
 
   // 2° Año
   "Estructuras de Datos y Algoritmos II": {
-    bg: "bg-[#e2ecfe]",
-    border: "border-[#ccdeff]",
-    text: "text-blue-950",
-    badge: "bg-white/90 text-blue-900",
-    dot: "bg-blue-600",
+    bg: "bg-[#e2ecfe] dark:bg-indigo-950/70",
+    border: "border-[#ccdeff] dark:border-indigo-500/40",
+    text: "text-blue-950 dark:text-indigo-100",
+    badge: "bg-white/90 dark:bg-indigo-900/60 text-blue-900 dark:text-indigo-200 border-blue-200/60 dark:border-indigo-700/50",
+    dot: "bg-indigo-500 dark:bg-indigo-400",
   },
   "Probabilidad y Estadística Aplicada": {
-    bg: "bg-[#dcfce7]",
-    border: "border-[#bbf7d0]",
-    text: "text-teal-950",
-    badge: "bg-white/90 text-teal-900",
-    dot: "bg-teal-500",
+    bg: "bg-[#dcfce7] dark:bg-teal-950/70",
+    border: "border-[#bbf7d0] dark:border-teal-500/40",
+    text: "text-teal-950 dark:text-teal-100",
+    badge: "bg-white/90 dark:bg-teal-900/60 text-teal-900 dark:text-teal-200 border-teal-200/60 dark:border-teal-700/50",
+    dot: "bg-teal-500 dark:bg-teal-400",
   },
   "Bases de Datos I": {
-    bg: "bg-[#ffedd5]",
-    border: "border-[#fed7aa]",
-    text: "text-orange-950",
-    badge: "bg-white/90 text-orange-900",
-    dot: "bg-orange-500",
+    bg: "bg-[#ffe4e6] dark:bg-rose-950/70",
+    border: "border-[#fecdd3] dark:border-rose-500/40",
+    text: "text-rose-950 dark:text-rose-100",
+    badge: "bg-white/90 dark:bg-rose-900/60 text-rose-900 dark:text-rose-200 border-rose-200/60 dark:border-rose-700/50",
+    dot: "bg-rose-500 dark:bg-rose-400",
   },
   "Arquitectura de Computadores": {
-    bg: "bg-[#ede9fe]",
-    border: "border-[#ddd6fe]",
-    text: "text-violet-950",
-    badge: "bg-white/90 text-violet-900",
-    dot: "bg-violet-500",
+    bg: "bg-[#ede9fe] dark:bg-violet-950/70",
+    border: "border-[#ddd6fe] dark:border-violet-500/40",
+    text: "text-violet-950 dark:text-violet-100",
+    badge: "bg-white/90 dark:bg-violet-900/60 text-violet-900 dark:text-violet-200 border-violet-200/60 dark:border-violet-700/50",
+    dot: "bg-violet-500 dark:bg-violet-400",
   },
   "Programación Orientada a Objetos": {
-    bg: "bg-[#fce7f3]",
-    border: "border-[#fbcfe8]",
-    text: "text-pink-950",
-    badge: "bg-white/90 text-pink-900",
-    dot: "bg-pink-500",
+    bg: "bg-[#fce7f3] dark:bg-fuchsia-950/70",
+    border: "border-[#fbcfe8] dark:border-fuchsia-500/40",
+    text: "text-pink-950 dark:text-fuchsia-100",
+    badge: "bg-white/90 dark:bg-fuchsia-900/60 text-pink-900 dark:text-fuchsia-200 border-pink-200/60 dark:border-fuchsia-700/50",
+    dot: "bg-fuchsia-500 dark:bg-fuchsia-400",
   },
 
   // 3° Año
   "Redes y Telecomunicaciones": {
-    bg: "bg-[#ece8fd]",
-    border: "border-[#ded5f8]",
-    text: "text-purple-950",
-    badge: "bg-white/90 text-purple-900",
-    dot: "bg-purple-500",
+    bg: "bg-[#e0f7fa] dark:bg-cyan-950/70",
+    border: "border-[#b2ebf2] dark:border-cyan-500/40",
+    text: "text-cyan-950 dark:text-cyan-100",
+    badge: "bg-white/90 dark:bg-cyan-900/60 text-cyan-900 dark:text-cyan-200 border-cyan-200/60 dark:border-cyan-700/50",
+    dot: "bg-cyan-500 dark:bg-cyan-400",
   },
   "Ingeniería de Software": {
-    bg: "bg-[#fce7f3]",
-    border: "border-[#fbcfe8]",
-    text: "text-pink-950",
-    badge: "bg-white/90 text-pink-900",
-    dot: "bg-pink-500",
+    bg: "bg-[#fce7f3] dark:bg-pink-950/70",
+    border: "border-[#fbcfe8] dark:border-pink-500/40",
+    text: "text-pink-950 dark:text-pink-100",
+    badge: "bg-white/90 dark:bg-pink-900/60 text-pink-900 dark:text-pink-200 border-pink-200/60 dark:border-pink-700/50",
+    dot: "bg-pink-500 dark:bg-pink-400",
   },
   "Sistemas Operativos": {
-    bg: "bg-[#e0f4fc]",
-    border: "border-[#c6e7f7]",
-    text: "text-sky-950",
-    badge: "bg-white/90 text-sky-900",
-    dot: "bg-sky-500",
+    bg: "bg-[#e0f4fc] dark:bg-sky-950/70",
+    border: "border-[#c6e7f7] dark:border-sky-500/40",
+    text: "text-sky-950 dark:text-sky-100",
+    badge: "bg-white/90 dark:bg-sky-900/60 text-sky-900 dark:text-sky-200 border-sky-200/60 dark:border-sky-700/50",
+    dot: "bg-sky-500 dark:bg-sky-400",
   },
   "Bases de Datos Avanzadas": {
-    bg: "bg-[#fef3d6]",
-    border: "border-[#f7e3ad]",
-    text: "text-amber-950",
-    badge: "bg-white/90 text-amber-900",
-    dot: "bg-amber-500",
+    bg: "bg-[#fef3d6] dark:bg-amber-950/70",
+    border: "border-[#f7e3ad] dark:border-amber-500/40",
+    text: "text-amber-950 dark:text-amber-100",
+    badge: "bg-white/90 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 border-amber-200/60 dark:border-amber-700/50",
+    dot: "bg-amber-500 dark:bg-amber-400",
   },
   "Inteligencia Artificial": {
-    bg: "bg-[#ddf7e5]",
-    border: "border-[#c2ecd0]",
-    text: "text-emerald-950",
-    badge: "bg-white/90 text-emerald-900",
-    dot: "bg-emerald-500",
+    bg: "bg-[#ddf7e5] dark:bg-emerald-950/70",
+    border: "border-[#c2ecd0] dark:border-emerald-500/40",
+    text: "text-emerald-950 dark:text-emerald-100",
+    badge: "bg-white/90 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200 border-emerald-200/60 dark:border-emerald-700/50",
+    dot: "bg-emerald-500 dark:bg-emerald-400",
   },
 };
 
@@ -174,18 +174,18 @@ for (const [clave, estilo] of Object.entries(ESTILOS_MATERIAS)) {
   ESTILOS_NORMALIZADOS[normalizarTexto(clave)] = estilo;
 }
 
-// Paleta pastel armónica de respaldo para garantizar que NINGUNA materia quede en gris
+// Paleta armónica de respaldo para garantizar legibilidad óptima tanto en modo claro como en modo oscuro
 const PALETA_FALLBACK = [
-  { bg: "bg-[#ece8fd]", border: "border-[#ded5f8]", text: "text-purple-950", badge: "bg-white/90 text-purple-900", dot: "bg-purple-500" },
-  { bg: "bg-[#ddf7e5]", border: "border-[#c2ecd0]", text: "text-emerald-950", badge: "bg-white/90 text-emerald-900", dot: "bg-emerald-500" },
-  { bg: "bg-[#e0f4fc]", border: "border-[#c6e7f7]", text: "text-sky-950", badge: "bg-white/90 text-sky-900", dot: "bg-sky-500" },
-  { bg: "bg-[#fde7df]", border: "border-[#f6d0c0]", text: "text-orange-950", badge: "bg-white/90 text-orange-900", dot: "bg-orange-500" },
-  { bg: "bg-[#fef3d6]", border: "border-[#f7e3ad]", text: "text-amber-950", badge: "bg-white/90 text-amber-900", dot: "bg-amber-500" },
-  { bg: "bg-[#e2ecfe]", border: "border-[#ccdeff]", text: "text-blue-950", badge: "bg-white/90 text-blue-900", dot: "bg-blue-600" },
-  { bg: "bg-[#dcfce7]", border: "border-[#bbf7d0]", text: "text-teal-950", badge: "bg-white/90 text-teal-900", dot: "bg-teal-500" },
-  { bg: "bg-[#ffedd5]", border: "border-[#fed7aa]", text: "text-orange-950", badge: "bg-white/90 text-orange-900", dot: "bg-orange-500" },
-  { bg: "bg-[#ede9fe]", border: "border-[#ddd6fe]", text: "text-violet-950", badge: "bg-white/90 text-violet-900", dot: "bg-violet-500" },
-  { bg: "bg-[#fce7f3]", border: "border-[#fbcfe8]", text: "text-pink-950", badge: "bg-white/90 text-pink-900", dot: "bg-pink-500" },
+  { bg: "bg-[#ece8fd] dark:bg-purple-950/70", border: "border-[#ded5f8] dark:border-purple-500/40", text: "text-purple-950 dark:text-purple-100", badge: "bg-white/90 dark:bg-purple-900/60 text-purple-900 dark:text-purple-200 border-purple-200/60 dark:border-purple-700/50", dot: "bg-purple-500 dark:bg-purple-400" },
+  { bg: "bg-[#ddf7e5] dark:bg-emerald-950/70", border: "border-[#c2ecd0] dark:border-emerald-500/40", text: "text-emerald-950 dark:text-emerald-100", badge: "bg-white/90 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200 border-emerald-200/60 dark:border-emerald-700/50", dot: "bg-emerald-500 dark:bg-emerald-400" },
+  { bg: "bg-[#e0f4fc] dark:bg-sky-950/70", border: "border-[#c6e7f7] dark:border-sky-500/40", text: "text-sky-950 dark:text-sky-100", badge: "bg-white/90 dark:bg-sky-900/60 text-sky-900 dark:text-sky-200 border-sky-200/60 dark:border-sky-700/50", dot: "bg-sky-500 dark:bg-sky-400" },
+  { bg: "bg-[#fde7df] dark:bg-orange-950/70", border: "border-[#f6d0c0] dark:border-orange-500/40", text: "text-orange-950 dark:text-orange-100", badge: "bg-white/90 dark:bg-orange-900/60 text-orange-900 dark:text-orange-200 border-orange-200/60 dark:border-orange-700/50", dot: "bg-orange-500 dark:bg-orange-400" },
+  { bg: "bg-[#fef3d6] dark:bg-amber-950/70", border: "border-[#f7e3ad] dark:border-amber-500/40", text: "text-amber-950 dark:text-amber-100", badge: "bg-white/90 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 border-amber-200/60 dark:border-amber-700/50", dot: "bg-amber-500 dark:bg-amber-400" },
+  { bg: "bg-[#e2ecfe] dark:bg-indigo-950/70", border: "border-[#ccdeff] dark:border-indigo-500/40", text: "text-blue-950 dark:text-indigo-100", badge: "bg-white/90 dark:bg-indigo-900/60 text-blue-900 dark:text-indigo-200 border-blue-200/60 dark:border-indigo-700/50", dot: "bg-indigo-500 dark:bg-indigo-400" },
+  { bg: "bg-[#dcfce7] dark:bg-teal-950/70", border: "border-[#bbf7d0] dark:border-teal-500/40", text: "text-teal-950 dark:text-teal-100", badge: "bg-white/90 dark:bg-teal-900/60 text-teal-900 dark:text-teal-200 border-teal-200/60 dark:border-teal-700/50", dot: "bg-teal-500 dark:bg-teal-400" },
+  { bg: "bg-[#ffe4e6] dark:bg-rose-950/70", border: "border-[#fecdd3] dark:border-rose-500/40", text: "text-rose-950 dark:text-rose-100", badge: "bg-white/90 dark:bg-rose-900/60 text-rose-900 dark:text-rose-200 border-rose-200/60 dark:border-rose-700/50", dot: "bg-rose-500 dark:bg-rose-400" },
+  { bg: "bg-[#ede9fe] dark:bg-violet-950/70", border: "border-[#ddd6fe] dark:border-violet-500/40", text: "text-violet-950 dark:text-violet-100", badge: "bg-white/90 dark:bg-violet-900/60 text-violet-900 dark:text-violet-200 border-violet-200/60 dark:border-violet-700/50", dot: "bg-violet-500 dark:bg-violet-400" },
+  { bg: "bg-[#fce7f3] dark:bg-fuchsia-950/70", border: "border-[#fbcfe8] dark:border-fuchsia-500/40", text: "text-pink-950 dark:text-fuchsia-100", badge: "bg-white/90 dark:bg-fuchsia-900/60 text-pink-900 dark:text-fuchsia-200 border-pink-200/60 dark:border-fuchsia-700/50", dot: "bg-fuchsia-500 dark:bg-fuchsia-400" },
 ];
 
 export function obtenerEstiloMateria(asignatura: string) {
@@ -329,16 +329,16 @@ export default function CalendarioSemanal({
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
+    <div className="bg-white dark:bg-[#121214] rounded-2xl border border-slate-200/80 dark:border-zinc-800 overflow-hidden shadow-xs">
       {/* Cabecera del Calendario */}
-      <div className="grid grid-cols-[82px_repeat(5,1fr)] border-b border-slate-200 bg-white sticky top-0 z-10">
-        <div className="py-3 border-r border-slate-100 text-center text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+      <div className="grid grid-cols-[82px_repeat(5,1fr)] border-b border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#121214] sticky top-0 z-10">
+        <div className="py-3 border-r border-slate-100 dark:border-zinc-800 text-center text-[11px] font-semibold text-slate-400 dark:text-zinc-500 uppercase tracking-wider">
           Hora
         </div>
         {DIAS.map((dia) => (
           <div
             key={dia.id}
-            className="py-3 border-r last:border-r-0 border-slate-100 text-center text-xs font-bold text-slate-700"
+            className="py-3 border-r last:border-r-0 border-slate-100 dark:border-zinc-800 text-center text-xs font-bold text-slate-700 dark:text-zinc-200"
           >
             {dia.nombre}
           </div>
@@ -346,9 +346,9 @@ export default function CalendarioSemanal({
       </div>
 
       {/* Contenedor Cuadrícula de Tiempo */}
-      <div className="grid grid-cols-[82px_repeat(5,1fr)] relative h-[560px] bg-white overflow-y-auto">
+      <div className="grid grid-cols-[82px_repeat(5,1fr)] relative h-[560px] bg-white dark:bg-[#0c0c0e] overflow-y-auto">
         {/* Regla de Horas Lateral */}
-        <div className="relative border-r border-slate-100 select-none bg-slate-50/30">
+        <div className="relative border-r border-slate-100 dark:border-zinc-800 select-none bg-slate-50/30 dark:bg-black">
           {horasGuia.map((min) => {
             const top = ((min - jornadaInicioMinuto) / duracionTotalJornada) * 100;
             const esPrimeraHora = min === jornadaInicioMinuto;
@@ -363,7 +363,7 @@ export default function CalendarioSemanal({
               <div
                 key={min}
                 style={{ top: `${top}%` }}
-                className={`absolute left-0 right-2 text-right text-[11px] font-semibold text-slate-400 pr-1 ${translateClase}`}
+                className={`absolute left-0 right-2 text-right text-[11px] font-semibold text-slate-400 dark:text-zinc-500 pr-1 ${translateClase}`}
               >
                 {formatearHora12(min)}
               </div>
@@ -379,7 +379,7 @@ export default function CalendarioSemanal({
           return (
             <div
               key={dia.id}
-              className="relative border-r last:border-r-0 border-slate-100 h-full"
+              className="relative border-r last:border-r-0 border-slate-100 dark:border-zinc-800/80 h-full"
             >
               {/* Líneas Horizontales Discretas para Cada Hora */}
               {horasGuia.map((min) => {
@@ -388,7 +388,7 @@ export default function CalendarioSemanal({
                   <div
                     key={min}
                     style={{ top: `${top}%` }}
-                    className="absolute left-0 right-0 border-b border-slate-100/90 pointer-events-none"
+                    className="absolute left-0 right-0 border-b border-slate-100/90 dark:border-zinc-800/60 pointer-events-none"
                   />
                 );
               })}
@@ -421,52 +421,55 @@ export default function CalendarioSemanal({
                     }}
                     className={`absolute rounded-2xl p-2.5 shadow-xs border transition-all hover:shadow-md hover:z-20 flex flex-col justify-between overflow-hidden text-xs ${
                       tieneConflicto
-                        ? "bg-rose-50 border-rose-300 text-rose-950"
+                        ? "bg-rose-50 dark:bg-zinc-900/90 border-rose-300 dark:border-rose-900/60 text-rose-950 dark:text-rose-200"
                         : `${estilo.bg} ${estilo.border} ${estilo.text}`
                     }`}
                   >
                     <div>
                       {tieneConflicto ? (
-                        <div className="flex items-center gap-1 text-[10px] font-bold text-rose-700 mb-1">
+                        <div className="flex items-center gap-1 text-[10px] font-bold text-rose-700 dark:text-rose-400 mb-1">
                           <IconoAlerta className="w-3 h-3 shrink-0" />
                           <span className="truncate">Conflicto detectado</span>
                         </div>
                       ) : null}
 
-                      {/* Fila Superior: Título y Menú 3 puntos */}
+                      {/* Fila Superior: Título con punto de color y Menú 3 puntos */}
                       <div className="flex items-start justify-between gap-1 mb-1">
-                        <h4 className="font-semibold text-slate-900 text-xs leading-snug line-clamp-2">
-                          {item.asignatura}
-                        </h4>
-                        <button className="text-slate-400 hover:text-slate-600 p-0.5 rounded shrink-0">
+                        <div className="flex items-start gap-1.5 min-w-0">
+                          <span className={`w-2 h-2 rounded-full mt-1 shrink-0 ${estilo.dot}`} />
+                          <h4 className="font-semibold text-slate-900 dark:text-white text-xs leading-snug line-clamp-2">
+                            {item.asignatura}
+                          </h4>
+                        </div>
+                        <button className="text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 p-0.5 rounded shrink-0">
                           <IconoPuntos className="w-3.5 h-3.5" />
                         </button>
                       </div>
 
                       {/* Fila Horario y Profesor */}
-                      <div className="text-[11px] text-slate-600 font-medium space-y-0.5">
-                        <div className="flex items-center gap-1 font-mono text-[10px] text-slate-500">
-                          <IconoReloj className="w-2.5 h-2.5 text-slate-400 shrink-0" />
+                      <div className="text-[11px] text-slate-600 dark:text-zinc-300 font-medium space-y-0.5">
+                        <div className="flex items-center gap-1 font-mono text-[10px] text-slate-500 dark:text-zinc-400">
+                          <IconoReloj className="w-2.5 h-2.5 text-slate-400 dark:text-zinc-500 shrink-0" />
                           <span>
                             {formatearHora12(item.inicioMinuto)} – {formatearHora12(item.finMinuto)}
                           </span>
                         </div>
-                        <div className="flex items-center gap-1 truncate text-slate-700">
-                          <IconoProfesor className="w-2.5 h-2.5 text-slate-400 shrink-0" />
+                        <div className="flex items-center gap-1 truncate text-slate-700 dark:text-zinc-200">
+                          <IconoProfesor className="w-2.5 h-2.5 text-slate-400 dark:text-zinc-500 shrink-0" />
                           <span className="truncate">{item.docente.split(" (")[0]}</span>
                         </div>
                       </div>
                     </div>
 
-                    {/* Fila Inferior: Badges Blancos estilo Dashboard */}
+                    {/* Fila Inferior: Badges estilo Dashboard */}
                     <div className="pt-1.5 flex items-center justify-between gap-1 flex-wrap">
-                      <span className="inline-flex items-center gap-1 bg-white/95 text-emerald-800 text-[10px] font-semibold px-2 py-0.5 rounded-full shadow-2xs border border-white/80">
-                        <IconoCheck className="w-2.5 h-2.5 text-emerald-600" />
+                      <span className="inline-flex items-center gap-1 bg-white/95 dark:bg-zinc-800 text-emerald-800 dark:text-emerald-400 text-[10px] font-semibold px-2 py-0.5 rounded-full shadow-2xs border border-white/80 dark:border-zinc-700">
+                        <IconoCheck className="w-2.5 h-2.5 text-emerald-600 dark:text-emerald-400" />
                         <span>Confirmado</span>
                       </span>
 
-                      <span className="inline-flex items-center gap-1 bg-white/95 text-slate-700 text-[10px] font-semibold px-2 py-0.5 rounded-full shadow-2xs border border-slate-200/60">
-                        <IconoUbicacion className="w-2.5 h-2.5 text-slate-400" />
+                      <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full shadow-2xs border ${estilo.badge}`}>
+                        <IconoUbicacion className="w-2.5 h-2.5 opacity-70" />
                         <span>{item.salon || "Salón"}</span>
                       </span>
                     </div>

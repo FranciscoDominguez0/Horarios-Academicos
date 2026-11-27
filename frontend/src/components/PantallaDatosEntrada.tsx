@@ -90,7 +90,7 @@ function formatearHora12(minutos: number): string {
 
 /**
  * Selector Buscable con la estética exacta de la referencia (Imagen 1):
- * - Input con placeholder "Escribe para buscar..." y botón '✕' de limpiar.
+ * - Input con placeholder "Escribe para buscar..." y botón 'x' de limpiar.
  * - Desplegable con opciones limpias y botón "+ [Nuevo Elemento]" al final.
  */
 interface PropiedadesSelectorBuscable {
@@ -140,16 +140,16 @@ function SelectorBuscable({
 
   return (
     <div className="relative text-left" ref={contenedorRef}>
-      <label className="block text-xs font-semibold text-slate-800 mb-1.5">
+      <label className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
         {etiqueta} {requerido && <span className="text-rose-500">*</span>}
       </label>
 
       {/* Input de Búsqueda estilo Imagen 1 */}
       <div
-        className={`w-full flex items-center justify-between px-3.5 py-2.5 bg-white border rounded-xl transition-all ${
+        className={`w-full flex items-center justify-between px-3.5 py-2.5 bg-white dark:bg-zinc-900 border rounded-xl transition-all ${
           abierto
-            ? "border-slate-800 ring-1 ring-slate-800"
-            : "border-slate-300 hover:border-slate-400"
+            ? "border-slate-800 dark:border-zinc-500 ring-1 ring-slate-800 dark:ring-zinc-500"
+            : "border-slate-300 dark:border-zinc-700 hover:border-slate-400 dark:hover:border-zinc-600"
         }`}
       >
         <input
@@ -164,7 +164,7 @@ function SelectorBuscable({
             setBusqueda("");
           }}
           placeholder={itemSeleccionado?.titulo || placeholder}
-          className="w-full bg-transparent text-xs text-slate-800 font-medium placeholder:text-slate-400 outline-hidden"
+          className="w-full bg-transparent text-xs text-slate-800 dark:text-zinc-100 font-medium placeholder:text-slate-400 dark:placeholder:text-zinc-500 outline-hidden"
         />
 
         {(itemSeleccionado || busqueda) && (
@@ -176,7 +176,7 @@ function SelectorBuscable({
               setBusqueda("");
               setAbierto(false);
             }}
-            className="text-slate-400 hover:text-slate-600 p-0.5 ml-1 transition-colors"
+            className="text-slate-400 hover:text-slate-600 dark:hover:text-zinc-200 p-0.5 ml-1 transition-colors"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -187,8 +187,8 @@ function SelectorBuscable({
 
       {/* Lista Desplegable estilo Imagen 1 */}
       {abierto && (
-        <div className="absolute left-0 right-0 top-full mt-1.5 bg-white border border-slate-200 rounded-2xl shadow-xl z-[100] overflow-hidden animate-in fade-in zoom-in-95">
-          <div className="max-h-52 overflow-y-auto divide-y divide-slate-50">
+        <div className="absolute left-0 right-0 top-full mt-1.5 bg-white dark:bg-[#121214] border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-xl z-[100] overflow-hidden animate-in fade-in zoom-in-95">
+          <div className="max-h-52 overflow-y-auto divide-y divide-slate-50 dark:divide-zinc-800">
             {itemsFiltrados.length > 0 ? (
               itemsFiltrados.map((it) => {
                 const seleccionado = it.id === valorSeleccionadoId;
@@ -202,36 +202,36 @@ function SelectorBuscable({
                     }}
                     className={`px-4 py-2.5 text-xs cursor-pointer transition-colors flex items-center justify-between ${
                       seleccionado
-                        ? "bg-slate-50 font-semibold text-slate-900"
-                        : "text-slate-700 hover:bg-slate-50/80"
+                        ? "bg-slate-50 dark:bg-zinc-800 font-semibold text-slate-900 dark:text-white"
+                        : "text-slate-700 dark:text-zinc-200 hover:bg-slate-50/80 dark:hover:bg-zinc-800/60"
                     }`}
                   >
                     <div>
-                      <div className="text-slate-900 font-medium">{it.titulo}</div>
+                      <div className="text-slate-900 dark:text-white font-medium">{it.titulo}</div>
                       {it.subtitulo && (
-                        <div className="text-[11px] text-slate-400 mt-0.5">{it.subtitulo}</div>
+                        <div className="text-[11px] text-slate-400 dark:text-zinc-500 mt-0.5">{it.subtitulo}</div>
                       )}
                     </div>
-                    {seleccionado && <IconoCheck className="w-4 h-4 text-slate-900 shrink-0" />}
+                    {seleccionado && <IconoCheck className="w-4 h-4 text-slate-900 dark:text-zinc-100 shrink-0" />}
                   </div>
                 );
               })
             ) : (
-              <div className="px-4 py-3 text-xs text-slate-400 italic">No se encontraron resultados</div>
+              <div className="px-4 py-3 text-xs text-slate-400 dark:text-zinc-500 italic">No se encontraron resultados</div>
             )}
           </div>
 
           {/* Opción "+ Crear Nuevo" al final idéntica a la Imagen 1 */}
-          <div className="border-t border-slate-100 p-1.5 bg-white">
+          <div className="border-t border-slate-100 dark:border-zinc-800 p-1.5 bg-white dark:bg-[#121214]">
             <button
               type="button"
               onClick={() => {
                 setAbierto(false);
                 alCrearNuevo();
               }}
-              className="w-full text-left px-3 py-2 text-xs font-semibold text-slate-800 hover:text-slate-900 hover:bg-slate-50 rounded-lg flex items-center gap-2 transition-colors"
+              className="w-full text-left px-3 py-2 text-xs font-semibold text-slate-800 dark:text-zinc-200 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-zinc-800 rounded-lg flex items-center gap-2 transition-colors"
             >
-              <span className="text-base font-bold text-slate-700 leading-none">+</span>
+              <span className="text-base font-bold text-slate-700 dark:text-zinc-300 leading-none">+</span>
               <span>{textoCrearNuevo}</span>
             </button>
           </div>
@@ -554,22 +554,22 @@ export default function PantallaDatosEntrada({
             <span>{notificacion.texto}</span>
           </div>
           <button onClick={() => setNotificacion(null)} className="text-xs font-bold opacity-60 hover:opacity-100 ml-4">
-            ✕
+            x
           </button>
         </div>
       )}
 
       {/* Cabecera Principal */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-[#121214] rounded-2xl border border-slate-200/80 dark:border-zinc-800 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors">
         <div>
-          <h3 className="font-bold text-slate-900 text-sm">Catálogo de Asignaciones Académicas</h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <h3 className="font-bold text-slate-900 dark:text-white text-sm">Catálogo de Asignaciones Académicas</h3>
+          <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
             Configuración de materias, docentes y distribución semanal para la planificación.
           </p>
         </div>
         <button
           onClick={() => setModalAsignacionAbierto(true)}
-          className="py-2.5 px-5 rounded-full font-semibold text-xs transition-all shadow-xs flex items-center gap-2 self-start sm:self-auto bg-slate-900 hover:bg-slate-800 text-white"
+          className="py-2.5 px-5 rounded-full font-semibold text-xs transition-all shadow-xs flex items-center gap-2 self-start sm:self-auto bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black"
         >
           <IconoPlus className="w-3.5 h-3.5" />
           <span>+ Nueva Asignación</span>
@@ -577,17 +577,17 @@ export default function PantallaDatosEntrada({
       </div>
 
       {/* Tabla Limpia de Asignaciones Académicas */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-        <div className="p-4 border-b border-slate-100 flex items-center justify-between">
-          <h3 className="font-bold text-slate-900 text-sm">Asignaturas y Cargas del Período</h3>
-          <span className="text-xs font-semibold px-3 py-1 bg-slate-100 text-slate-700 rounded-full">
+      <div className="bg-white dark:bg-[#121214] rounded-2xl border border-slate-200/80 dark:border-zinc-800 shadow-xs overflow-hidden transition-colors">
+        <div className="p-4 border-b border-slate-100 dark:border-zinc-800 flex items-center justify-between">
+          <h3 className="font-bold text-slate-900 dark:text-white text-sm">Asignaturas y Cargas del Período</h3>
+          <span className="text-xs font-semibold px-3 py-1 bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 rounded-full">
             {asignaciones.length} materias activas
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-slate-500 font-semibold text-xs border-b border-slate-200/70">
+            <thead className="bg-slate-50 dark:bg-[#0c0c0e] text-slate-500 dark:text-zinc-400 font-semibold text-xs border-b border-slate-200/70 dark:border-zinc-800">
               <tr>
                 <th className="py-3 px-5">Asignatura</th>
                 <th className="py-3 px-5">Docente</th>
@@ -597,7 +597,7 @@ export default function PantallaDatosEntrada({
                 <th className="py-3 px-5 text-right">Acción</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700 text-xs">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-700 dark:text-slate-300 text-xs">
               {asignaciones.length > 0 ? (
                 asignaciones.map((asig) => {
                   const horasSemanales = Math.round(asig.weekly_minutes / 60);
@@ -605,29 +605,29 @@ export default function PantallaDatosEntrada({
                   const estaEliminando = eliminandoId === asig.id;
 
                   return (
-                    <tr key={asig.id} className="hover:bg-slate-50/70 transition-colors">
+                    <tr key={asig.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors">
                       <td className="py-3.5 px-5">
-                        <div className="font-semibold text-slate-900">{asig.subjects.name}</div>
-                        <div className="text-[11px] text-slate-400 font-mono mt-0.5">{asig.subjects.code}</div>
+                        <div className="font-semibold text-slate-900 dark:text-white">{asig.subjects.name}</div>
+                        <div className="text-[11px] text-slate-400 dark:text-slate-500 font-mono mt-0.5">{asig.subjects.code}</div>
                       </td>
-                      <td className="py-3.5 px-5 font-medium text-slate-800">
+                      <td className="py-3.5 px-5 font-medium text-slate-800 dark:text-slate-200">
                         {asig.teachers.first_name} {asig.teachers.last_name}
                       </td>
                       <td className="py-3.5 px-5">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200/60">
-                          <IconoEstudiante className="w-3 h-3 text-slate-400" />
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700">
+                          <IconoEstudiante className="w-3 h-3 text-slate-400 dark:text-slate-500" />
                           <span>{grupoTexto}</span>
                         </span>
                       </td>
                       <td className="py-3.5 px-5 text-center">
-                        <span className="inline-block px-2.5 py-0.5 rounded-md font-mono font-bold text-xs bg-slate-100 text-slate-800">
+                        <span className="inline-block px-2.5 py-0.5 rounded-md font-mono font-bold text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
                           {horasSemanales} hrs
                         </span>
                       </td>
-                      <td className="py-3.5 px-5 text-slate-600">
+                      <td className="py-3.5 px-5 text-slate-600 dark:text-slate-400">
                         {asig.session_requirements.map((req, idx) => (
                           <div key={idx} className="flex items-center gap-1 text-[11px]">
-                            <IconoReloj className="w-3 h-3 text-slate-400" />
+                            <IconoReloj className="w-3 h-3 text-slate-400 dark:text-slate-500" />
                             <span>
                               {req.quantity} {req.quantity === 1 ? "sesión" : "sesiones"} de {Math.round(req.duration_minutes / 60)}h
                             </span>
@@ -638,7 +638,7 @@ export default function PantallaDatosEntrada({
                         <button
                           onClick={() => manejarEliminarAsignacion(asig.id, asig.subjects.name)}
                           disabled={estaEliminando}
-                          className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all"
+                          className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-all"
                           title="Eliminar Asignación"
                         >
                           <IconoBasura className="w-4 h-4" />
@@ -662,17 +662,17 @@ export default function PantallaDatosEntrada({
       {/* ================= MODAL: NUEVA ASIGNACIÓN (Estilo Imagen 2) ================= */}
       {montado && modalAsignacionAbierto && createPortal(
         <div className="fixed inset-0 top-0 left-0 right-0 bottom-0 z-[99999] w-screen h-screen bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-7 space-y-4 animate-in zoom-in-95 border border-slate-100 relative overflow-visible">
+          <div className="bg-white dark:bg-[#121214] rounded-2xl sm:rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-7 space-y-4 animate-in zoom-in-95 border border-slate-100 dark:border-zinc-800 relative overflow-visible transition-colors">
             {/* Header del Modal */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
               <div>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900">Nueva Asignación</h3>
-                <p className="text-[11px] text-slate-500">Configura la materia, docente y grupo para el horario.</p>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Nueva Asignación</h3>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">Configura la materia, docente y grupo para el horario.</p>
               </div>
               <button
                 type="button"
                 onClick={() => setModalAsignacionAbierto(false)}
-                className="text-slate-400 hover:text-slate-700 transition-colors p-1"
+                className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors p-1"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -681,7 +681,7 @@ export default function PantallaDatosEntrada({
             </div>
 
             <form onSubmit={manejarGuardarAsignacion} className="space-y-4 text-xs">
-              {/* Selector Asignatura (Estilo Imagen 1) */}
+              {/* Selector Asignatura */}
               <SelectorBuscable
                 etiqueta="Asignatura"
                 placeholder="Escribe para buscar..."
@@ -697,7 +697,7 @@ export default function PantallaDatosEntrada({
                 alCrearNuevo={() => setModalMateriaAbierto(true)}
               />
 
-              {/* Selector Docente (Estilo Imagen 1) */}
+              {/* Selector Docente */}
               <SelectorBuscable
                 etiqueta="Docente"
                 placeholder="Escribe para buscar..."
@@ -718,13 +718,13 @@ export default function PantallaDatosEntrada({
 
               {/* Selector Año Académico */}
               <div>
-                <label className="block font-semibold text-slate-800 mb-1.5">
+                <label className="block font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
                   Año Académico <span className="text-rose-500">*</span>
                 </label>
                 <select
                   value={grupoId}
                   onChange={(e) => setGrupoId(Number(e.target.value))}
-                  className="w-full px-3.5 py-2.5 bg-white border border-slate-300 hover:border-slate-400 focus:border-slate-800 focus:ring-1 focus:ring-slate-800 rounded-xl text-xs text-slate-800 font-medium outline-hidden transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-slate-400 focus:border-slate-800 focus:ring-1 focus:ring-slate-800 rounded-xl text-xs text-slate-800 dark:text-slate-100 font-medium outline-hidden transition-all"
                 >
                   {grupos.map((g) => (
                     <option key={g.id} value={g.id}>
@@ -736,7 +736,7 @@ export default function PantallaDatosEntrada({
 
               {/* Estructura de Clases */}
               <div>
-                <label className="block font-semibold text-slate-800 mb-1.5">
+                <label className="block font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
                   Estructura de Clases Semanales
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -752,45 +752,45 @@ export default function PantallaDatosEntrada({
                       onClick={() => setTipoEstructura(opt.id)}
                       className={`p-2.5 rounded-xl border text-left transition-all ${
                         tipoEstructura === opt.id
-                          ? "border-slate-900 bg-slate-50 text-slate-900 shadow-2xs font-semibold"
-                          : "border-slate-200 hover:border-slate-300 text-slate-600 bg-white"
+                          ? "border-slate-900 dark:border-zinc-500 bg-slate-50 dark:bg-zinc-800 text-slate-900 dark:text-white shadow-2xs font-semibold"
+                          : "border-slate-200 dark:border-zinc-700 hover:border-slate-300 dark:hover:border-zinc-600 text-slate-600 dark:text-zinc-300 bg-white dark:bg-zinc-900/80"
                       }`}
                     >
                       <div className="text-xs font-bold">{opt.titulo}</div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">{opt.sub}</div>
+                      <div className="text-[10px] text-slate-400 dark:text-zinc-500 mt-0.5">{opt.sub}</div>
                     </button>
                   ))}
                 </div>
               </div>
 
               {/* Resumen en tiempo real */}
-              <div className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between gap-2 text-[11px] text-slate-600">
-                <span className="font-bold text-slate-900 truncate">
+              <div className="p-3 bg-slate-50 dark:bg-zinc-900 rounded-xl border border-slate-100 dark:border-zinc-800 flex items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-zinc-300">
+                <span className="font-bold text-slate-900 dark:text-white truncate">
                   {materiaActiva?.name || "Sin Asignatura"}
                 </span>
-                <span className="text-slate-400">·</span>
+                <span className="text-slate-400 dark:text-zinc-500">·</span>
                 <span className="truncate">
                   {docenteActivo ? `${docenteActivo.first_name} ${docenteActivo.last_name}` : "Sin docente"}
                 </span>
-                <span className="text-slate-400">·</span>
-                <span className="font-semibold text-indigo-700 shrink-0">
+                <span className="text-slate-400 dark:text-zinc-500">·</span>
+                <span className="font-semibold text-slate-800 dark:text-zinc-200 shrink-0">
                   {salonSugerido}
                 </span>
               </div>
 
-              {/* Botones estilo Imagen 2: Cancelar (blanco con borde) y Guardar (dark navy) */}
-              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+              {/* Botones estilo Imagen 2: Cancelar y Guardar */}
+              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-zinc-800">
                 <button
                   type="button"
                   onClick={() => setModalAsignacionAbierto(false)}
-                  className="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-700 rounded-xl font-semibold border border-slate-300 transition-all text-xs shadow-2xs"
+                  className="px-5 py-2.5 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 rounded-xl font-semibold border border-slate-300 dark:border-zinc-700 transition-all text-xs shadow-2xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={guardandoAsignacion || !materiaId || !docenteId}
-                  className="px-6 py-2.5 bg-[#172554] hover:bg-[#0f172a] text-white rounded-xl font-semibold transition-all shadow-xs disabled:opacity-50 text-xs"
+                  className="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black rounded-xl font-semibold transition-all shadow-xs disabled:opacity-50 text-xs"
                 >
                   {guardandoAsignacion ? "Guardando..." : "Guardar Asignación"}
                 </button>
@@ -801,17 +801,17 @@ export default function PantallaDatosEntrada({
         document.body
       )}
 
-      {/* ================= MODAL: NUEVA ASIGNATURA (Estilo Imagen 2) ================= */}
+      {/* ================= MODAL: NUEVA ASIGNATURA ================= */}
       {montado && modalMateriaAbierto && createPortal(
         <div className="fixed inset-0 top-0 left-0 right-0 bottom-0 z-[100000] w-screen h-screen bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-4 animate-in zoom-in-95 border border-slate-100">
+          <div className="bg-white dark:bg-[#121214] rounded-2xl sm:rounded-3xl shadow-2xl max-w-md w-full p-6 sm:p-7 space-y-4 animate-in zoom-in-95 border border-slate-100 dark:border-zinc-800 transition-colors">
             {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <h3 className="text-base sm:text-lg font-bold text-slate-900">Nueva Asignatura</h3>
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Nueva Asignatura</h3>
               <button
                 type="button"
                 onClick={() => setModalMateriaAbierto(false)}
-                className="text-slate-400 hover:text-slate-700 transition-colors p-1"
+                className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors p-1"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -821,7 +821,7 @@ export default function PantallaDatosEntrada({
 
             <form onSubmit={manejarGuardarMateria} className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold text-slate-800 mb-1.5">
+                <label className="block font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
                   Nombre de la Asignatura <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -830,13 +830,13 @@ export default function PantallaDatosEntrada({
                   placeholder="Ej. Redes de Computadoras"
                   value={nuevaMateriaNombre}
                   onChange={(e) => setNuevaMateriaNombre(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white border border-slate-200 hover:border-slate-300 focus:border-slate-800 focus:ring-1 focus:ring-slate-800 rounded-xl text-slate-800 font-medium outline-hidden transition-all placeholder:text-slate-400"
+                  className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 focus:border-slate-800 focus:ring-1 focus:ring-slate-800 rounded-xl text-slate-800 dark:text-slate-100 font-medium outline-hidden transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-slate-800 mb-1.5">
+                  <label className="block font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
                     Código <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -845,35 +845,35 @@ export default function PantallaDatosEntrada({
                     placeholder="Ej. INF-305"
                     value={nuevaMateriaCodigo}
                     onChange={(e) => setNuevaMateriaCodigo(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 hover:border-slate-300 focus:border-slate-800 focus:ring-1 focus:ring-slate-800 rounded-xl text-slate-800 font-medium outline-hidden transition-all placeholder:text-slate-400 uppercase"
+                    className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 focus:border-slate-800 focus:ring-1 focus:ring-slate-800 rounded-xl text-slate-800 dark:text-slate-100 font-medium outline-hidden transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 uppercase"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-800 mb-1.5">Créditos</label>
+                  <label className="block font-semibold text-slate-800 dark:text-slate-200 mb-1.5">Créditos</label>
                   <input
                     type="number"
                     min="1"
                     max="10"
                     value={nuevaMateriaCreditos}
                     onChange={(e) => setNuevaMateriaCreditos(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 hover:border-slate-300 focus:border-slate-800 focus:ring-1 focus:ring-slate-800 rounded-xl text-slate-800 font-medium outline-hidden transition-all"
+                    className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 focus:border-slate-800 focus:ring-1 focus:ring-slate-800 rounded-xl text-slate-800 dark:text-slate-100 font-medium outline-hidden transition-all"
                   />
                 </div>
               </div>
 
-              {/* Botones estilo Imagen 2: Cancelar y Guardar */}
-              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+              {/* Botones: Cancelar y Guardar */}
+              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-zinc-800">
                 <button
                   type="button"
                   onClick={() => setModalMateriaAbierto(false)}
-                  className="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-700 rounded-xl font-semibold border border-slate-300 transition-all text-xs shadow-2xs"
+                  className="px-5 py-2.5 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 rounded-xl font-semibold border border-slate-300 dark:border-zinc-700 transition-all text-xs shadow-2xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={guardandoMateria}
-                  className="px-6 py-2.5 bg-[#172554] hover:bg-[#0f172a] text-white rounded-xl font-semibold transition-all shadow-xs disabled:opacity-50 text-xs"
+                  className="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black rounded-xl font-semibold transition-all shadow-xs disabled:opacity-50 text-xs"
                 >
                   {guardandoMateria ? "Guardando..." : "Guardar Asignatura"}
                 </button>
@@ -884,20 +884,20 @@ export default function PantallaDatosEntrada({
         document.body
       )}
 
-      {/* ================= MODAL: NUEVO PROFESOR (Estilo Imagen 2) ================= */}
+      {/* ================= MODAL: NUEVO PROFESOR ================= */}
       {montado && modalDocenteAbierto && createPortal(
         <div className="fixed inset-0 top-0 left-0 right-0 bottom-0 z-[100000] w-screen h-screen bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-7 space-y-4 animate-in zoom-in-95 border border-slate-100">
+          <div className="bg-white dark:bg-[#121214] rounded-2xl sm:rounded-3xl shadow-2xl max-w-lg w-full p-6 sm:p-7 space-y-4 animate-in zoom-in-95 border border-slate-100 dark:border-zinc-800 transition-colors">
             {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-zinc-800">
               <div>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900">Nuevo Profesor</h3>
-                <p className="text-[11px] text-slate-500">Datos personales y configuración de disponibilidad horaria.</p>
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Nuevo Profesor</h3>
+                <p className="text-[11px] text-slate-500 dark:text-zinc-400">Datos personales y configuración de disponibilidad horaria.</p>
               </div>
               <button
                 type="button"
                 onClick={() => setModalDocenteAbierto(false)}
-                className="text-slate-400 hover:text-slate-700 transition-colors p-1"
+                className="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors p-1"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -908,7 +908,7 @@ export default function PantallaDatosEntrada({
             <form onSubmit={manejarGuardarDocente} className="space-y-4 text-xs">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-slate-800 mb-1.5">
+                  <label className="block font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
                     Nombre <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -917,11 +917,11 @@ export default function PantallaDatosEntrada({
                     placeholder="Ej. Roberto"
                     value={nuevoDocenteNombre}
                     onChange={(e) => setNuevoDocenteNombre(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 hover:border-slate-300 focus:border-slate-800 focus:ring-1 focus:ring-slate-800 rounded-xl text-slate-800 font-medium outline-hidden transition-all placeholder:text-slate-400"
+                    className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 focus:border-slate-800 focus:ring-1 focus:ring-slate-800 rounded-xl text-slate-800 dark:text-slate-100 font-medium outline-hidden transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-800 mb-1.5">
+                  <label className="block font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
                     Apellido <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -930,25 +930,25 @@ export default function PantallaDatosEntrada({
                     placeholder="Ej. Silva"
                     value={nuevoDocenteApellido}
                     onChange={(e) => setNuevoDocenteApellido(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-slate-200 hover:border-slate-300 focus:border-slate-800 focus:ring-1 focus:ring-slate-800 rounded-xl text-slate-800 font-medium outline-hidden transition-all placeholder:text-slate-400"
+                    className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 focus:border-slate-800 focus:ring-1 focus:ring-slate-800 rounded-xl text-slate-800 dark:text-slate-100 font-medium outline-hidden transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500"
                   />
                 </div>
               </div>
 
               {/* Disponibilidad Semanal */}
-              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 space-y-3">
+              <div className="p-3.5 bg-slate-50 dark:bg-zinc-900 rounded-xl border border-slate-200/80 dark:border-zinc-800 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-800 text-[11px] uppercase tracking-wider">
+                  <span className="font-bold text-slate-800 dark:text-zinc-200 text-[11px] uppercase tracking-wider">
                     Disponibilidad Semanal del Profesor
                   </span>
-                  <span className="text-[10px] text-indigo-700 font-semibold bg-indigo-50 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] text-slate-800 dark:text-zinc-300 font-semibold bg-slate-100 dark:bg-zinc-800 px-2 py-0.5 rounded-full border border-slate-200/40 dark:border-zinc-700">
                     {diasDisponibles.length} días seleccionados
                   </span>
                 </div>
 
                 {/* Días */}
                 <div>
-                  <label className="block font-semibold text-slate-600 mb-1.5 text-[11px]">Días de asistencia:</label>
+                  <label className="block font-semibold text-slate-600 dark:text-zinc-300 mb-1.5 text-[11px]">Días de asistencia:</label>
                   <div className="grid grid-cols-5 gap-1.5">
                     {DIAS_SEMANA.map((dia) => {
                       const activo = diasDisponibles.includes(dia.id);
@@ -965,8 +965,8 @@ export default function PantallaDatosEntrada({
                           }}
                           className={`py-1.5 rounded-lg text-center text-xs font-semibold border transition-all ${
                             activo
-                              ? "bg-slate-900 text-white border-slate-900 shadow-2xs"
-                              : "bg-white text-slate-500 border-slate-200 hover:border-slate-300"
+                              ? "bg-slate-900 dark:bg-white text-white dark:text-black border-slate-900 dark:border-white shadow-2xs"
+                              : "bg-white dark:bg-zinc-900 text-slate-500 dark:text-zinc-400 border-slate-200 dark:border-zinc-700 hover:border-slate-300 dark:hover:border-zinc-600"
                           }`}
                         >
                           {dia.corto}
@@ -978,7 +978,7 @@ export default function PantallaDatosEntrada({
 
                 {/* Franja horaria */}
                 <div>
-                  <label className="block font-semibold text-slate-600 mb-1.5 text-[11px]">Turno / Franja horaria:</label>
+                  <label className="block font-semibold text-slate-600 dark:text-zinc-300 mb-1.5 text-[11px]">Turno / Franja horaria:</label>
                   <div className="grid grid-cols-3 gap-1.5 text-xs">
                     {[
                       { id: "manana", nombre: "Mañana", desc: "8:00 AM - 1:00 PM" },
@@ -991,31 +991,31 @@ export default function PantallaDatosEntrada({
                         onClick={() => setFranjaHoraria(f.id as any)}
                         className={`p-2 rounded-xl text-left border transition-all ${
                           franjaHoraria === f.id
-                            ? "border-slate-900 bg-white font-semibold text-slate-900 shadow-2xs"
-                            : "border-slate-200 bg-white/60 text-slate-600 hover:border-slate-300"
+                            ? "border-slate-900 dark:border-zinc-500 bg-white dark:bg-zinc-800 font-semibold text-slate-900 dark:text-white shadow-2xs"
+                            : "border-slate-200 dark:border-zinc-700 bg-white/60 dark:bg-zinc-900/40 text-slate-600 dark:text-zinc-400 hover:border-slate-300 dark:hover:border-zinc-600"
                         }`}
                       >
                         <div className="font-bold">{f.nombre}</div>
-                        <div className="text-[10px] text-slate-400 font-normal">{f.desc}</div>
+                        <div className="text-[10px] text-slate-400 dark:text-zinc-500 font-normal">{f.desc}</div>
                       </button>
                     ))}
                   </div>
                 </div>
               </div>
 
-              {/* Botones estilo Imagen 2: Cancelar y Guardar */}
-              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+              {/* Botones: Cancelar y Guardar */}
+              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-zinc-800">
                 <button
                   type="button"
                   onClick={() => setModalDocenteAbierto(false)}
-                  className="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-700 rounded-xl font-semibold border border-slate-300 transition-all text-xs shadow-2xs"
+                  className="px-5 py-2.5 bg-white dark:bg-zinc-900 hover:bg-slate-50 dark:hover:bg-zinc-800 text-slate-700 dark:text-zinc-300 rounded-xl font-semibold border border-slate-300 dark:border-zinc-700 transition-all text-xs shadow-2xs"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={guardandoDocente}
-                  className="px-6 py-2.5 bg-[#172554] hover:bg-[#0f172a] text-white rounded-xl font-semibold transition-all shadow-xs disabled:opacity-50 text-xs"
+                  className="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black rounded-xl font-semibold transition-all shadow-xs disabled:opacity-50 text-xs"
                 >
                   {guardandoDocente ? "Guardando..." : "Guardar Profesor"}
                 </button>

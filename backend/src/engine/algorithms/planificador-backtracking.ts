@@ -124,8 +124,14 @@ export function ejecutarPlanificacionBacktracking(
 
     const sesion = sesionesOrdenadas[indice];
     const candidatos = mapaCandidatos.get(sesion.id) ?? [];
+    // Priorizar franjas en punto (% 60 === 0) para encajar sesiones de 120m y 180m sin fragmentar
+    const candidatosOrdenados = [...candidatos].sort((c1, c2) => {
+      const p1 = c1.inicioMinuto % 60 === 0 ? 0 : 1;
+      const p2 = c2.inicioMinuto % 60 === 0 ? 0 : 1;
+      return p1 - p2;
+    });
 
-    for (const candidato of candidatos) {
+    for (const candidato of candidatosOrdenados) {
       nodosVisitados++;
 
       const claveDocente = claveOcupacion(sesion.docenteId, candidato.diaSemana);
