@@ -235,8 +235,8 @@ describe("Generacion Aleatoria Dinamica", () => {
     }
   });
 
-  it("el catalogo de 7 arquetipos cubre cuellos de botella en 1°, 2° y 3° Ano", () => {
-    expect(ARQUETIPOS_ESCENARIOS.length).toBe(7);
+  it("el catalogo de arquetipos cubre cuellos de botella en 1°, 2° y 3° Ano", () => {
+    expect(ARQUETIPOS_ESCENARIOS.length).toBe(6);
 
     const anos = new Set(ARQUETIPOS_ESCENARIOS.map((a) => a.anoCuello));
     expect(anos.has("1° Año")).toBe(true);
@@ -244,13 +244,12 @@ describe("Generacion Aleatoria Dinamica", () => {
     expect(anos.has("3° Año")).toBe(true);
 
     const materias = new Set(ARQUETIPOS_ESCENARIOS.map((a) => a.materiaCuello));
-    expect(materias.size).toBe(7);
+    expect(materias.size).toBe(6);
   });
 
-  it("todos los 7 arquetipos logran 28/29 en Greedy y 29/29 en Backtracking", () => {
+  it("todos los arquetipos son de alta exigencia algoritmica con retrocesos reales en Backtracking", () => {
     for (const arq of ARQUETIPOS_ESCENARIOS) {
       const patronId = arq.patronesValidos[0];
-      const shift = (idx: number) => 0;
 
       let matrizBase: { doc: number; dia: number; ini: number; fin: number }[] = [];
       if (patronId === 0) {
@@ -385,6 +384,9 @@ describe("Generacion Aleatoria Dinamica", () => {
       expect(resGreedy.sesionesPendientes.length).toBe(1);
       expect(resBacktrack.sesionesAsignadas.length).toBe(29);
       expect(resBacktrack.estado).toBe("COMPLETED");
+      // Comprobar que Backtracking realmente debe pensar y retroceder
+      expect(resBacktrack.metricas.retrocesos).toBeGreaterThanOrEqual(50);
+      expect(resBacktrack.metricas.nodosVisitados).toBeGreaterThanOrEqual(500);
     }
   });
 });
