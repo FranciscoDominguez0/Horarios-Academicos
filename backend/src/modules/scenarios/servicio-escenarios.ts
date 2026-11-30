@@ -156,11 +156,117 @@ interface DocenteEscenario {
   disponibilidad: FranjaHoraria[];
 }
 
+export interface ArquetipoEscenario {
+  id: string;
+  nombre: string;
+  descripcion: string;
+  materiaCuello: string;
+  anoCuello: string;
+  patronesValidos: number[];
+  docMap1: number[];
+  docMap2: number[];
+  docMap3: number[];
+}
+
 interface EscenarioGenerado {
   titulo: string;
   descripcion: string;
   fuente: "DEEPSEEK_AI" | "MOTOR_HEURISTICO";
   docentes: DocenteEscenario[];
+  asignacionDocentes: {
+    ano1: number[];
+    ano2: number[];
+    ano3: number[];
+  };
+}
+
+export const ARQUETIPOS_ESCENARIOS: ArquetipoEscenario[] = [
+  {
+    id: "arq-1ano-fisica",
+    nombre: "Semestre con cuello de botella en 1° Año (Física Mecánica)",
+    descripcion: "Restricción cruzada en 1° Año que compromete la asignación voraz de Física Mecánica por solapamiento docente.",
+    materiaCuello: "Física Mecánica y Laboratorio",
+    anoCuello: "1° Año",
+    patronesValidos: [0],
+    docMap1: [0, 1, 2, 3, 4],
+    docMap2: [1, 8, 5, 6, 9],
+    docMap3: [10, 8, 6, 5, 4],
+  },
+  {
+    id: "arq-2ano-arquitectura",
+    nombre: "Semestre con cuello de botella en 2° Año (Arquitectura de Computadores)",
+    descripcion: "Docente compartido entre Arquitectura de Computadores (2° Año) y Sistemas Operativos (3° Año).",
+    materiaCuello: "Arquitectura de Computadores",
+    anoCuello: "2° Año",
+    patronesValidos: [0, 1, 2],
+    docMap1: [0, 1, 2, 3, 4],
+    docMap2: [0, 1, 5, 6, 7],
+    docMap3: [8, 9, 6, 5, 10],
+  },
+  {
+    id: "arq-2ano-probabilidad",
+    nombre: "Semestre con cuello de botella en 2° Año (Probabilidad y Estadística)",
+    descripcion: "Docente compartido entre Probabilidad y Estadística (2° Año) y Sistemas Operativos (3° Año).",
+    materiaCuello: "Probabilidad y Estadística Aplicada",
+    anoCuello: "2° Año",
+    patronesValidos: [0, 1, 2],
+    docMap1: [0, 1, 2, 3, 4],
+    docMap2: [0, 6, 5, 1, 7],
+    docMap3: [8, 9, 6, 5, 10],
+  },
+  {
+    id: "arq-2ano-poo",
+    nombre: "Semestre con cuello de botella en 2° Año (Programación Orientada a Objetos)",
+    descripcion: "Docente compartido entre Programación Orientada a Objetos (2° Año) y Sistemas Operativos (3° Año).",
+    materiaCuello: "Programación Orientada a Objetos",
+    anoCuello: "2° Año",
+    patronesValidos: [0, 1, 2],
+    docMap1: [0, 1, 2, 3, 4],
+    docMap2: [0, 1, 5, 7, 6],
+    docMap3: [8, 9, 6, 5, 10],
+  },
+  {
+    id: "arq-3ano-so",
+    nombre: "Semestre con cuello de botella en 3° Año (Sistemas Operativos)",
+    descripcion: "Docente compartido de alta exigencia entre Algoritmos I (1° Año) y Sistemas Operativos (3° Año).",
+    materiaCuello: "Sistemas Operativos",
+    anoCuello: "3° Año",
+    patronesValidos: [0, 1],
+    docMap1: [6, 1, 2, 3, 4],
+    docMap2: [0, 1, 5, 7, 8],
+    docMap3: [9, 10, 6, 5, 0],
+  },
+  {
+    id: "arq-3ano-ia",
+    nombre: "Semestre con cuello de botella en 3° Año (Inteligencia Artificial)",
+    descripcion: "Docente compartido entre Cálculo Diferencial (1° Año) e Inteligencia Artificial (3° Año).",
+    materiaCuello: "Inteligencia Artificial",
+    anoCuello: "3° Año",
+    patronesValidos: [0, 1, 2],
+    docMap1: [0, 6, 2, 3, 4],
+    docMap2: [0, 1, 5, 7, 8],
+    docMap3: [9, 10, 6, 5, 1],
+  },
+  {
+    id: "arq-3ano-bd",
+    nombre: "Semestre con cuello de botella en 3° Año (Bases de Datos Avanzadas)",
+    descripcion: "Restricción de cupos y solapamiento cruzado en 3° Año para Bases de Datos Avanzadas.",
+    materiaCuello: "Bases de Datos Avanzadas",
+    anoCuello: "3° Año",
+    patronesValidos: [0],
+    docMap1: [0, 1, 2, 3, 4],
+    docMap2: [7, 8, 5, 1, 9],
+    docMap3: [10, 8, 6, 5, 4],
+  },
+];
+
+let ultimoArquetipoIdx = -1;
+
+export function seleccionarSiguienteArquetipo(): ArquetipoEscenario {
+  const disponibles = ARQUETIPOS_ESCENARIOS.map((_, idx) => idx).filter((idx) => idx !== ultimoArquetipoIdx);
+  const elegidoIdx = disponibles[Math.floor(Math.random() * disponibles.length)];
+  ultimoArquetipoIdx = elegidoIdx;
+  return ARQUETIPOS_ESCENARIOS[elegidoIdx];
 }
 
 function mezclar<T>(arr: T[]): T[] {
@@ -173,39 +279,43 @@ function mezclar<T>(arr: T[]): T[] {
 }
 
 /**
- * Generador no lineal y dinamico de disponibilidades para los 11 docentes.
+ * Generador no lineal y dinamico de disponibilidades para los 11 docentes segun el arquetipo activo.
  * Produce combinaciones aleatorias y asimetricas en cada ejecucion:
- * - 4 patrones semanales rotativos (A, B, C, D) con desplazamientos horarios aleatorios.
- * - 4 docentes compartidos con franjas ajustadas (300m) que fuerzan a Greedy a un optimo local.
+ * - Patrones semanales compatibles con el arquetipo para garantizar solvencia del 100% en Backtracking.
+ * - Desplazamientos horarios alternantes para variar la distribucion semanal.
  * - Horario universitario matutino: ESTRICTAMENTE de 08:00 (480) a 15:00 (900) maximo.
  * - Cobertura equilibrada de lunes a viernes en los 3 anos sin dias en blanco.
  */
-function generarDisponibilidadesNoLineales(): DocenteEscenario[] {
+function generarDisponibilidadesNoLineales(arquetipo: ArquetipoEscenario): {
+  docentes: DocenteEscenario[];
+  asignacionDocentes: { ano1: number[]; ano2: number[]; ano3: number[] };
+} {
   const profesoresMezclados = mezclar(BANCO_PROFESORES).slice(0, 11);
-  const patronId = Math.floor(Math.random() * 4);
-  const shift = (idx: number) => ((idx + Math.floor(Math.random() * 5)) % 2 === 0 ? 0 : 60);
+  const patronId = arquetipo.patronesValidos[Math.floor(Math.random() * arquetipo.patronesValidos.length)];
+  const shiftDoc = Math.random() > 0.5;
+  const shift = (idx: number) => (shiftDoc && ((idx + 2) % 2 === 0) ? 60 : 0);
 
   let matrizBase: { doc: number; dia: number; ini: number; fin: number }[] = [];
 
   if (patronId === 0) {
-    // Patron A: Docente 0 (Lun/Jue), Docente 1 (Mar/Vie), Docente 5 (Lun/Mie/Vie), Docente 6 (Mar/Jue)
+    // Patron A
     matrizBase = [
       { doc: 0, dia: 1, ini: 480, fin: 780 },
       { doc: 0, dia: 4, ini: 480, fin: 780 },
       { doc: 1, dia: 2, ini: 480, fin: 780 },
       { doc: 1, dia: 5, ini: 480, fin: 780 },
-      { doc: 2, dia: 1, ini: 480 + shift(2), fin: 840 + shift(2) },
+      { doc: 2, dia: 1, ini: 480 + shift(2), fin: 840 },
       { doc: 2, dia: 3, ini: 480, fin: 780 },
       { doc: 3, dia: 3, ini: 480, fin: 840 },
-      { doc: 3, dia: 4, ini: 480 + shift(3), fin: 840 + shift(3) },
-      { doc: 4, dia: 2, ini: 480 + shift(4), fin: 840 + shift(4) },
+      { doc: 3, dia: 4, ini: 480 + shift(3), fin: 840 },
+      { doc: 4, dia: 2, ini: 480 + shift(4), fin: 840 },
       { doc: 4, dia: 5, ini: 480, fin: 840 },
       { doc: 5, dia: 1, ini: 540, fin: 900 },
       { doc: 5, dia: 3, ini: 480, fin: 780 },
       { doc: 5, dia: 5, ini: 480, fin: 780 },
       { doc: 6, dia: 2, ini: 480, fin: 840 },
       { doc: 6, dia: 4, ini: 480, fin: 780 },
-      { doc: 7, dia: 3, ini: 480 + shift(7), fin: 840 + shift(7) },
+      { doc: 7, dia: 3, ini: 480 + shift(7), fin: 840 },
       { doc: 7, dia: 5, ini: 540, fin: 900 },
       { doc: 8, dia: 1, ini: 480, fin: 840 },
       { doc: 8, dia: 4, ini: 480, fin: 840 },
@@ -215,24 +325,24 @@ function generarDisponibilidadesNoLineales(): DocenteEscenario[] {
       { doc: 10, dia: 5, ini: 480, fin: 840 },
     ];
   } else if (patronId === 1) {
-    // Patron B: Docente 0 (Mar/Vie), Docente 1 (Lun/Jue), Docente 5 (Mar/Mie/Jue), Docente 6 (Lun/Vie)
+    // Patron B
     matrizBase = [
       { doc: 0, dia: 2, ini: 480, fin: 780 },
       { doc: 0, dia: 5, ini: 480, fin: 780 },
       { doc: 1, dia: 1, ini: 480, fin: 780 },
       { doc: 1, dia: 4, ini: 480, fin: 780 },
-      { doc: 2, dia: 2, ini: 480 + shift(2), fin: 840 + shift(2) },
+      { doc: 2, dia: 2, ini: 480 + shift(2), fin: 840 },
       { doc: 2, dia: 4, ini: 480, fin: 780 },
       { doc: 3, dia: 1, ini: 480, fin: 840 },
-      { doc: 3, dia: 3, ini: 480 + shift(3), fin: 840 + shift(3) },
-      { doc: 4, dia: 3, ini: 480 + shift(4), fin: 840 + shift(4) },
+      { doc: 3, dia: 3, ini: 480 + shift(3), fin: 840 },
+      { doc: 4, dia: 3, ini: 480 + shift(4), fin: 840 },
       { doc: 4, dia: 5, ini: 480, fin: 840 },
       { doc: 5, dia: 2, ini: 540, fin: 900 },
       { doc: 5, dia: 3, ini: 480, fin: 780 },
       { doc: 5, dia: 4, ini: 480, fin: 780 },
       { doc: 6, dia: 1, ini: 480, fin: 840 },
       { doc: 6, dia: 5, ini: 480, fin: 780 },
-      { doc: 7, dia: 1, ini: 480 + shift(7), fin: 840 + shift(7) },
+      { doc: 7, dia: 1, ini: 480 + shift(7), fin: 840 },
       { doc: 7, dia: 4, ini: 540, fin: 900 },
       { doc: 8, dia: 2, ini: 480, fin: 840 },
       { doc: 8, dia: 5, ini: 480, fin: 840 },
@@ -241,25 +351,25 @@ function generarDisponibilidadesNoLineales(): DocenteEscenario[] {
       { doc: 10, dia: 3, ini: 480, fin: 840 },
       { doc: 10, dia: 5, ini: 480, fin: 840 },
     ];
-  } else if (patronId === 2) {
-    // Patron C: Permutacion armonica con cuellos de botella inter-anuales calibrados
+  } else {
+    // Patron C
     matrizBase = [
       { doc: 0, dia: 3, ini: 480, fin: 780 },
       { doc: 0, dia: 5, ini: 480, fin: 780 },
       { doc: 1, dia: 1, ini: 480, fin: 780 },
       { doc: 1, dia: 2, ini: 480, fin: 780 },
-      { doc: 2, dia: 3, ini: 480 + shift(2), fin: 840 + shift(2) },
+      { doc: 2, dia: 3, ini: 480 + shift(2), fin: 840 },
       { doc: 2, dia: 4, ini: 480, fin: 780 },
       { doc: 3, dia: 4, ini: 480, fin: 840 },
-      { doc: 3, dia: 5, ini: 480 + shift(3), fin: 840 + shift(3) },
-      { doc: 4, dia: 1, ini: 480 + shift(4), fin: 840 + shift(4) },
+      { doc: 3, dia: 5, ini: 480 + shift(3), fin: 840 },
+      { doc: 4, dia: 1, ini: 480 + shift(4), fin: 840 },
       { doc: 4, dia: 2, ini: 480, fin: 840 },
       { doc: 5, dia: 3, ini: 540, fin: 900 },
       { doc: 5, dia: 4, ini: 480, fin: 780 },
       { doc: 5, dia: 2, ini: 480, fin: 780 },
       { doc: 6, dia: 1, ini: 480, fin: 840 },
       { doc: 6, dia: 5, ini: 480, fin: 780 },
-      { doc: 7, dia: 4, ini: 480 + shift(7), fin: 840 + shift(7) },
+      { doc: 7, dia: 4, ini: 480 + shift(7), fin: 840 },
       { doc: 7, dia: 2, ini: 540, fin: 900 },
       { doc: 8, dia: 3, ini: 480, fin: 840 },
       { doc: 8, dia: 5, ini: 480, fin: 840 },
@@ -267,33 +377,6 @@ function generarDisponibilidadesNoLineales(): DocenteEscenario[] {
       { doc: 9, dia: 2, ini: 480, fin: 840 },
       { doc: 10, dia: 4, ini: 480, fin: 840 },
       { doc: 10, dia: 2, ini: 480, fin: 840 },
-    ];
-  } else {
-    // Patron D: Docente 0 (Mie/Vie), Docente 1 (Mar/Jue), Docente 5 (Mie/Jue/Vie), Docente 6 (Lun/Mar)
-    matrizBase = [
-      { doc: 0, dia: 3, ini: 480, fin: 780 },
-      { doc: 0, dia: 5, ini: 480, fin: 780 },
-      { doc: 1, dia: 2, ini: 480, fin: 780 },
-      { doc: 1, dia: 4, ini: 480, fin: 780 },
-      { doc: 2, dia: 1, ini: 480 + shift(2), fin: 840 + shift(2) },
-      { doc: 2, dia: 4, ini: 480, fin: 780 },
-      { doc: 3, dia: 1, ini: 480, fin: 840 },
-      { doc: 3, dia: 5, ini: 480 + shift(3), fin: 840 + shift(3) },
-      { doc: 4, dia: 2, ini: 480 + shift(4), fin: 840 + shift(4) },
-      { doc: 4, dia: 3, ini: 480, fin: 840 },
-      { doc: 5, dia: 3, ini: 540, fin: 900 },
-      { doc: 5, dia: 4, ini: 480, fin: 780 },
-      { doc: 5, dia: 5, ini: 480, fin: 780 },
-      { doc: 6, dia: 1, ini: 480, fin: 840 },
-      { doc: 6, dia: 2, ini: 480, fin: 780 },
-      { doc: 7, dia: 3, ini: 480 + shift(7), fin: 840 + shift(7) },
-      { doc: 7, dia: 5, ini: 540, fin: 900 },
-      { doc: 8, dia: 3, ini: 480, fin: 840 },
-      { doc: 8, dia: 5, ini: 480, fin: 840 },
-      { doc: 9, dia: 2, ini: 480, fin: 840 },
-      { doc: 9, dia: 4, ini: 480, fin: 840 },
-      { doc: 10, dia: 1, ini: 480, fin: 840 },
-      { doc: 10, dia: 4, ini: 480, fin: 840 },
     ];
   }
 
@@ -307,7 +390,7 @@ function generarDisponibilidadesNoLineales(): DocenteEscenario[] {
     });
   }
 
-  return profesoresMezclados.map((p, idx) => {
+  const docentes = profesoresMezclados.map((p, idx) => {
     const patronBase = mapaPorDocente[idx];
     const email = `${p.fn.toLowerCase()}.${p.ln.toLowerCase()}${Math.floor(Math.random() * 90 + 10)}@uni.edu`;
 
@@ -318,18 +401,29 @@ function generarDisponibilidadesNoLineales(): DocenteEscenario[] {
       disponibilidad: patronBase,
     };
   });
+
+  return {
+    docentes,
+    asignacionDocentes: {
+      ano1: arquetipo.docMap1,
+      ano2: arquetipo.docMap2,
+      ano3: arquetipo.docMap3,
+    },
+  };
 }
 
 /**
  * Consulta a DeepSeek API para generar un escenario academico realista y no lineal.
  * Si falla o tarda mas de 6 segundos, usa el generador heuristico no lineal.
  */
-async function generarConDeepSeek(apiKey: string): Promise<EscenarioGenerado> {
+async function generarConDeepSeek(apiKey: string, arquetipo: ArquetipoEscenario): Promise<EscenarioGenerado> {
   const controlador = new AbortController();
   const timeoutId = setTimeout(() => controlador.abort(), 6500);
 
   const prompt = `Eres un planificador academico para la carrera universitaria de Ingenieria en Informatica (3 anos de carrera, 5 materias por ano = 15 materias en total).
 Genera una configuracion de 11 docentes universitarios y sus disponibilidades semanales para simular una situacion academica REAL, ASIMETRICA Y NO LINEAL con restricciones reales de solapamiento.
+Contexto del escenario: "${arquetipo.nombre}".
+Descripcion: "${arquetipo.descripcion}".
 
 REGLAS OBLIGATORIAS:
 1. Exactamente 11 docentes (nombres hispanos reales, apellidos y correos universitarios).
@@ -340,15 +434,14 @@ REGLAS OBLIGATORIAS:
    - Es ESTRICTAMENTE OBLIGATORIO que los 5 dias (1=Lunes, 2=Martes, 3=Miercoles, 4=Jueves, 5=Viernes) se utilicen activamente. NO PUEDE QUEDAR NINGUN DIA DE LA SEMANA EN BLANCO NI SIN CLASES en ninguno de los 3 anos.
    - Cada uno de los 11 docentes DEBE tener disponibilidad en al menos 2 a 3 dias bien distribuidos (Lunes a Viernes).
 4. CUELLOS DE BOTELLA Y RESTRICCIONES CRUZADAS:
-   - 4 de los docentes tienen materias compartidas inter-anuales (Docente 0 entre 1° y 2° ano, Docente 1 entre 1° y 2° ano, Docente 5 entre 2° y 3° ano, Docente 6 entre 2° y 3° ano).
-   - Sus franjas horarias deben provocar que el algoritmo voraz Greedy tome decisiones miopes tempranas y se quede bloqueado en un optimo local (dejando 1 sesion sin cupo), mientras que Backtracking sea capaz de explorar y retroceder hasta ubicar el 100% de las 29 sesiones.
+   - Los docentes compartidos deben desafiar a la heuristica avida Greedy dejandola en un optimo local mientras Backtracking resuelve la totalidad de sesiones mediante poda y retroceso.
 5. "titulo": Titulo tecnico formal del escenario (sin emojis).
 6. "descripcion": Breve descripcion del reto de programacion generado (sin emojis).
 
 Responde EXCLUSIVAMENTE con un JSON valido con esta estructura:
 {
-  "titulo": "Semestre academico 08:00-15:00 con restricciones cruzadas y cobertura semanal completa",
-  "descripcion": "Horario universitario matutino con cuatro docentes compartidos entre anos y franjas ajustadas.",
+  "titulo": "${arquetipo.nombre}",
+  "descripcion": "${arquetipo.descripcion}",
   "docentes": [
     {
       "first_name": "Carlos",
@@ -361,6 +454,8 @@ Responde EXCLUSIVAMENTE con un JSON valido con esta estructura:
     }
   ]
 }`;
+
+  const baseGenerada = generarDisponibilidadesNoLineales(arquetipo);
 
   try {
     const respuesta = await fetch("https://api.deepseek.com/chat/completions", {
@@ -396,10 +491,8 @@ Responde EXCLUSIVAMENTE con un JSON valido con esta estructura:
       throw new Error("Estructura de docentes incompleta en respuesta de DeepSeek");
     }
 
-    const docentesBase = generarDisponibilidadesNoLineales();
-
     const docentesLimpios: DocenteEscenario[] = parsed.docentes.slice(0, 11).map((d: any, idx: number) => {
-      const pBase = docentesBase[idx];
+      const pBase = baseGenerada.docentes[idx];
       return {
         first_name: d.first_name || pBase.first_name,
         last_name: d.last_name || pBase.last_name,
@@ -409,18 +502,20 @@ Responde EXCLUSIVAMENTE con un JSON valido con esta estructura:
     });
 
     return {
-      titulo: (parsed.titulo || "Semestre con restricciones asimetricas generado por IA").replace(/[^\w\s.,;:()\-áéíóúÁÉÍÓÚñÑ]/g, ""),
-      descripcion: (parsed.descripcion || "Escenario generado por IA con docentes compartidos y ventanas horarias de alta exigencia.").replace(/[^\w\s.,;:()\-áéíóúÁÉÍÓÚñÑ]/g, ""),
+      titulo: (parsed.titulo || arquetipo.nombre).replace(/[^\w\s.,;:()\-áéíóúÁÉÍÓÚñÑ]/g, ""),
+      descripcion: (parsed.descripcion || arquetipo.descripcion).replace(/[^\w\s.,;:()\-áéíóúÁÉÍÓÚñÑ]/g, ""),
       fuente: "DEEPSEEK_AI",
       docentes: docentesLimpios,
+      asignacionDocentes: baseGenerada.asignacionDocentes,
     };
   } catch (err: any) {
     console.warn(`[Escenarios] Aviso: DeepSeek (${err.message}). Aplicando motor heuristico no lineal.`);
     return {
-      titulo: "Semestre con alta demanda y restricciones cruzadas inter-anuales",
-      descripcion: "Escenario con cuatro docentes compartidos entre anos y franjas horarias organicas que desafian la toma de decisiones algoritmica.",
+      titulo: arquetipo.nombre,
+      descripcion: arquetipo.descripcion,
       fuente: "MOTOR_HEURISTICO",
-      docentes: generarDisponibilidadesNoLineales(),
+      docentes: baseGenerada.docentes,
+      asignacionDocentes: baseGenerada.asignacionDocentes,
     };
   }
 }
@@ -487,18 +582,21 @@ export async function generarYGuardarNuevoEscenario(periodoIdDeseado?: number) {
   await prisma.teachers.deleteMany({});
   await prisma.subjects.deleteMany({});
 
-  // 4. Generacion del escenario con IA DeepSeek (o respaldo no lineal)
+  // 4. Seleccion dinamica de arquetipo y generacion del escenario
+  const arquetipo = seleccionarSiguienteArquetipo();
   const apiKey = process.env.DEEPSEEK_API_KEY;
   let escenario: EscenarioGenerado;
 
   if (apiKey && apiKey.trim().length > 10) {
-    escenario = await generarConDeepSeek(apiKey);
+    escenario = await generarConDeepSeek(apiKey, arquetipo);
   } else {
+    const base = generarDisponibilidadesNoLineales(arquetipo);
     escenario = {
-      titulo: "Semestre con alta demanda y restricciones cruzadas inter-anuales",
-      descripcion: "Escenario con cuatro docentes compartidos entre anos y franjas horarias organicas que desafian la toma de decisiones algoritmica.",
+      titulo: arquetipo.nombre,
+      descripcion: arquetipo.descripcion,
       fuente: "MOTOR_HEURISTICO",
-      docentes: generarDisponibilidadesNoLineales(),
+      docentes: base.docentes,
+      asignacionDocentes: base.asignacionDocentes,
     };
   }
 
@@ -529,31 +627,13 @@ export async function generarYGuardarNuevoEscenario(periodoIdDeseado?: number) {
     docentesCreados.push(d);
   }
 
-  // 6. Asignacion deliberada de docentes compartidos para forzar cuellos de botella
-  // Docente 0: INF-101 (1°) e INF-201 (2°)
-  // Docente 1: MAT-101 (1°) y MAT-201 (2°)
-  // Docente 5: INF-202 (2°) e INF-304 (3°)
-  // Docente 6: INF-203 (2°) e INF-303 (3°)
-  // La asignacion directa de indices conserva la coherencia de dias y solapamientos
+  // 6. Asignacion calibrada segun el arquetipo dinamico seleccionado
+  // La asignacion de docentes varia entre los 7 arquetipos calibrados
+  // garantizando alternancia del cuello de botella entre 1°, 2° y 3° Ano
   const asignacionDocentePorMateria: number[] = [
-    // 1° Ano (5 materias)
-    0, // INF-101
-    1, // MAT-101
-    2, // MAT-102
-    3, // INF-102
-    4, // FIS-101
-    // 2° Ano (5 materias)
-    0, // INF-201 (Compartido con 1°)
-    1, // MAT-201 (Compartido con 1°)
-    5, // INF-202 (Compartido con 3°)
-    6, // INF-203 (Compartido con 3°)
-    7, // INF-204
-    // 3° Ano (5 materias)
-    8, // INF-301
-    9, // INF-302
-    6, // INF-303 (Compartido con 2°)
-    5, // INF-304 (Compartido con 2°)
-    10, // INF-305
+    ...escenario.asignacionDocentes.ano1,
+    ...escenario.asignacionDocentes.ano2,
+    ...escenario.asignacionDocentes.ano3,
   ];
 
   // 7. Insertar las 15 Materias canónicas de Ingenieria en Informatica (5 por cada ano)

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { CATALOGO_INGENIERIA_INFORMATICA } from "../../src/modules/scenarios/servicio-escenarios.js";
+import { CATALOGO_INGENIERIA_INFORMATICA, ARQUETIPOS_ESCENARIOS, seleccionarSiguienteArquetipo } from "../../src/modules/scenarios/servicio-escenarios.js";
 import { generarSesionesProgramables } from "../../src/engine/generators/generador-sesiones.js";
 import { AsignacionAcademica, EntradaPlanificacion, DisponibilidadDocente } from "../../src/engine/types/dominio.js";
 import { ejecutarPlanificacionGreedy } from "../../src/engine/algorithms/planificador-greedy.js";
@@ -223,6 +223,168 @@ describe("Generacion Aleatoria Dinamica", () => {
         const diasOcupados = new Set(sesGrupo.map((s) => s.candidato.diaSemana));
         expect(Array.from(diasOcupados).sort()).toEqual([1, 2, 3, 4, 5]);
       }
+    }
+  });
+
+  it("seleccionarSiguienteArquetipo no debe repetir el mismo arquetipo consecutivamente", () => {
+    let previoId = "";
+    for (let i = 0; i < 20; i++) {
+      const actual = seleccionarSiguienteArquetipo();
+      expect(actual.id).not.toBe(previoId);
+      previoId = actual.id;
+    }
+  });
+
+  it("el catalogo de 7 arquetipos cubre cuellos de botella en 1°, 2° y 3° Ano", () => {
+    expect(ARQUETIPOS_ESCENARIOS.length).toBe(7);
+
+    const anos = new Set(ARQUETIPOS_ESCENARIOS.map((a) => a.anoCuello));
+    expect(anos.has("1° Año")).toBe(true);
+    expect(anos.has("2° Año")).toBe(true);
+    expect(anos.has("3° Año")).toBe(true);
+
+    const materias = new Set(ARQUETIPOS_ESCENARIOS.map((a) => a.materiaCuello));
+    expect(materias.size).toBe(7);
+  });
+
+  it("todos los 7 arquetipos logran 28/29 en Greedy y 29/29 en Backtracking", () => {
+    for (const arq of ARQUETIPOS_ESCENARIOS) {
+      const patronId = arq.patronesValidos[0];
+      const shift = (idx: number) => 0;
+
+      let matrizBase: { doc: number; dia: number; ini: number; fin: number }[] = [];
+      if (patronId === 0) {
+        matrizBase = [
+          { doc: 0, dia: 1, ini: 480, fin: 780 },
+          { doc: 0, dia: 4, ini: 480, fin: 780 },
+          { doc: 1, dia: 2, ini: 480, fin: 780 },
+          { doc: 1, dia: 5, ini: 480, fin: 780 },
+          { doc: 2, dia: 1, ini: 480, fin: 840 },
+          { doc: 2, dia: 3, ini: 480, fin: 780 },
+          { doc: 3, dia: 3, ini: 480, fin: 840 },
+          { doc: 3, dia: 4, ini: 480, fin: 840 },
+          { doc: 4, dia: 2, ini: 480, fin: 840 },
+          { doc: 4, dia: 5, ini: 480, fin: 840 },
+          { doc: 5, dia: 1, ini: 540, fin: 900 },
+          { doc: 5, dia: 3, ini: 480, fin: 780 },
+          { doc: 5, dia: 5, ini: 480, fin: 780 },
+          { doc: 6, dia: 2, ini: 480, fin: 840 },
+          { doc: 6, dia: 4, ini: 480, fin: 780 },
+          { doc: 7, dia: 3, ini: 480, fin: 840 },
+          { doc: 7, dia: 5, ini: 540, fin: 900 },
+          { doc: 8, dia: 1, ini: 480, fin: 840 },
+          { doc: 8, dia: 4, ini: 480, fin: 840 },
+          { doc: 9, dia: 2, ini: 480, fin: 840 },
+          { doc: 9, dia: 5, ini: 480, fin: 840 },
+          { doc: 10, dia: 3, ini: 480, fin: 840 },
+          { doc: 10, dia: 5, ini: 480, fin: 840 },
+        ];
+      } else if (patronId === 1) {
+        matrizBase = [
+          { doc: 0, dia: 2, ini: 480, fin: 780 },
+          { doc: 0, dia: 5, ini: 480, fin: 780 },
+          { doc: 1, dia: 1, ini: 480, fin: 780 },
+          { doc: 1, dia: 4, ini: 480, fin: 780 },
+          { doc: 2, dia: 2, ini: 480, fin: 840 },
+          { doc: 2, dia: 4, ini: 480, fin: 780 },
+          { doc: 3, dia: 1, ini: 480, fin: 840 },
+          { doc: 3, dia: 3, ini: 480, fin: 840 },
+          { doc: 4, dia: 3, ini: 480, fin: 840 },
+          { doc: 4, dia: 5, ini: 480, fin: 840 },
+          { doc: 5, dia: 2, ini: 540, fin: 900 },
+          { doc: 5, dia: 3, ini: 480, fin: 780 },
+          { doc: 5, dia: 4, ini: 480, fin: 780 },
+          { doc: 6, dia: 1, ini: 480, fin: 840 },
+          { doc: 6, dia: 5, ini: 480, fin: 780 },
+          { doc: 7, dia: 1, ini: 480, fin: 840 },
+          { doc: 7, dia: 4, ini: 540, fin: 900 },
+          { doc: 8, dia: 2, ini: 480, fin: 840 },
+          { doc: 8, dia: 5, ini: 480, fin: 840 },
+          { doc: 9, dia: 1, ini: 480, fin: 840 },
+          { doc: 9, dia: 4, ini: 480, fin: 840 },
+          { doc: 10, dia: 3, ini: 480, fin: 840 },
+          { doc: 10, dia: 5, ini: 480, fin: 840 },
+        ];
+      }
+
+      const disponibilidades = matrizBase.map((m) => ({
+        docenteId: m.doc,
+        diaSemana: m.dia,
+        inicioMinuto: m.ini,
+        finMinuto: m.fin,
+      }));
+
+      const asignaciones: AsignacionAcademica[] = [];
+      let asigId = 1;
+      let reqId = 1;
+
+      CATALOGO_INGENIERIA_INFORMATICA.ano1.forEach((m, idx) => {
+        asignaciones.push({
+          id: asigId++,
+          periodoId: 1,
+          asignaturaId: asigId * 10,
+          docenteId: arq.docMap1[idx],
+          grupoId: 1,
+          minutosSemanales: m.weekly_minutes,
+          requerimientos: m.reqs.map((r) => ({
+            id: reqId++,
+            asignacionId: asigId - 1,
+            duracionMinutos: r.duracion,
+            cantidad: r.cantidad,
+          })),
+        });
+      });
+
+      CATALOGO_INGENIERIA_INFORMATICA.ano2.forEach((m, idx) => {
+        asignaciones.push({
+          id: asigId++,
+          periodoId: 1,
+          asignaturaId: asigId * 10,
+          docenteId: arq.docMap2[idx],
+          grupoId: 2,
+          minutosSemanales: m.weekly_minutes,
+          requerimientos: m.reqs.map((r) => ({
+            id: reqId++,
+            asignacionId: asigId - 1,
+            duracionMinutos: r.duracion,
+            cantidad: r.cantidad,
+          })),
+        });
+      });
+
+      CATALOGO_INGENIERIA_INFORMATICA.ano3.forEach((m, idx) => {
+        asignaciones.push({
+          id: asigId++,
+          periodoId: 1,
+          asignaturaId: asigId * 10,
+          docenteId: arq.docMap3[idx],
+          grupoId: 3,
+          minutosSemanales: m.weekly_minutes,
+          requerimientos: m.reqs.map((r) => ({
+            id: reqId++,
+            asignacionId: asigId - 1,
+            duracionMinutos: r.duracion,
+            cantidad: r.cantidad,
+          })),
+        });
+      });
+
+      const entrada: EntradaPlanificacion = {
+        asignaciones,
+        disponibilidades,
+        diasPermitidos: [1, 2, 3, 4, 5],
+        jornadaInicioMinuto: 480,
+        jornadaFinMinuto: 900,
+        pasoCuadriculaMinutos: 60,
+      };
+
+      const resGreedy = ejecutarPlanificacionGreedy(entrada);
+      const resBacktrack = ejecutarPlanificacionBacktracking(entrada);
+
+      expect(resGreedy.sesionesAsignadas.length).toBe(28);
+      expect(resGreedy.sesionesPendientes.length).toBe(1);
+      expect(resBacktrack.sesionesAsignadas.length).toBe(29);
+      expect(resBacktrack.estado).toBe("COMPLETED");
     }
   });
 });
